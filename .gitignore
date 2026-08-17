@@ -1,0 +1,9 @@
+# PlatformIO 构建产物，可由 pio run 重新生成
+firmware/.pio/
+
+# PlatformIO 从 sdkconfig.defaults 生成的，不是手写的
+firmware/sdkconfig.*
+!firmware/sdkconfig.defaults
+
+# macOS
+.DS_Store

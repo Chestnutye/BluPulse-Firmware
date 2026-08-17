@@ -1,0 +1,44 @@
+# 只被 lowpower env 使用（framework = arduino, espidf）。
+# Arduino 预编译框架的 sdkconfig 是写死的，没开电源管理，
+# 想要 light sleep 只能走 ESP-IDF 混合框架自己编一份。
+
+# ---- 电源管理：这三个是 light sleep 的前提 ----
+CONFIG_PM_ENABLE=y
+CONFIG_PM_DFS_INIT_AUTO=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_FREERTOS_IDLE_TIME_BEFORE_SLEEP=3
+
+# arduino-esp32 硬性要求 1000Hz（IDF 默认是 100），不设直接编译失败。
+# tickless idle 下这个值不影响省电：没任务要跑时 tick 本来就停了。
+CONFIG_FREERTOS_HZ=1000
+
+# ---- Arduino 入口 ----
+# IDF 的入口是 app_main()。不开这个选项，Arduino 组件就不会生成
+# 那个「建 loopTask 并调用 setup()/loop()」的包装，链接时报 app_main 未定义。
+CONFIG_AUTOSTART_ARDUINO=y
+
+# ---- 蓝牙 ----
+# NimBLE-Arduino 自带 host 协议栈，所以这里只要控制器，Bluedroid 必须关掉。
+CONFIG_BT_ENABLED=y
+CONFIG_BT_CONTROLLER_ONLY=y
+
+# ---- 蓝牙低功耗时钟 ----
+# 必须选主晶振。
+# 内部 150kHz RC（LPCLK_SEL_RTC_SLOW）看着更省电，但 IDF 的 Kconfig 帮助里
+# 明确写了它的精度远差于 BLE 要求的 500ppm，「不要在保持 BLE 连接的场景选它」——
+# 这盏灯正是长连接场景，选了会漂移导致断连。
+# 主晶振是唯一同时支持 DFS 和 light sleep 的选项。
+CONFIG_BT_CTRL_LPCLK_SEL_MAIN_XTAL=y
+CONFIG_BT_CTRL_MODEM_SLEEP=y
+CONFIG_BT_CTRL_MODEM_SLEEP_MODE_1=y
+
+# 板子上没有外置 32.768kHz 晶振，light sleep 期间必须让主晶振保持供电，
+# 否则 BLE 的连接事件对不上时间。代价是 light sleep 省得没有理论值那么多。
+CONFIG_BT_CTRL_MAIN_XTAL_PU_DURING_LIGHT_SLEEP=y
+
+# ---- 主频 ----
+# 配合 DFS：空闲降到 XTAL 频率，忙时升到 80MHz。
+# 注意 IDF 4.4 在 C3 上的键名是 ESP32C3_ 前缀，写成通用的
+# CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_80 会被静默忽略、主频仍停在 160。
+CONFIG_ESP32C3_DEFAULT_CPU_FREQ_80=y
+CONFIG_ESP32C3_DEFAULT_CPU_FREQ_MHZ=80
