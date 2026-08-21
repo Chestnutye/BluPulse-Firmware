@@ -1,15 +1,56 @@
-# BluPulse
+# BluPulse - 演唱会荧光棒魔改
 
-改造荧光棒用手机控制。ESP32-C3 + 一颗 WS2812B + 锂电池，用微信小程序调颜色、亮度和灯效。
+> 把演唱会的一次性荧光棒，改成手机能调色的蓝牙灯棒。
+
+ESP32-C3 + 一颗 WS2812B + 锂电池，用微信小程序调颜色、亮度和灯效。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Chestnutye/BluPulse-Firmware)](../../releases)
 [![Platform](https://img.shields.io/badge/platform-ESP32--C3-red.svg)](https://www.espressif.com/en/products/socs/esp32-c3)
 
+在邓紫棋南昌站带回来了几根荧光棒，按教程尝试 433 扫频失败，最后索性直接魔改——把原厂控制板整个换掉。
+完整的折腾过程和踩坑记录写在这里：[**把演唱会荧光棒改成蓝牙灯棒**](https://blogbyme.cn/2026/08/18/752.html)。
+
+**它能做什么**
+
 - 免配对，打开小程序自动搜索，点一下就连
 - 纯色 / 呼吸 / 彩虹循环 / 闪烁 / 彩虹呼吸，五种灯效
-- 待机 6.2 mA
-- 用浏览器就能烧录
+- 待机 6.2 mA，开了 light sleep
+- 用浏览器就能烧录，不装任何工具链
+
+## 成品展示
+
+<!-- 图片放在 images/ 目录下；把根目录的 1.jpg / 2.jpg / 3.jpg 分别改名放进去即可 -->
+
+<table>
+
+<tr>
+    <td width="50%"><img src="images/showcase-1.jpg" alt="原厂荧光棒"></td>
+    <td width="50%"><img src="images/showcase-2.jpg" alt="拆开后的内部"></td>
+  </tr>
+  <tr>
+    <td><b>改造后外观</b><br>和原板几乎一致 多了开关孔和电池充电口</td>
+    <td><b>改造后的内部</b><br>从左到右依次是 WS2812B ESP32-C3 SuperMini、401130 锂电、充放电一体板。</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="images/showcase-3.jpg" width="720" alt="小程序控制实拍">
+</p>
+
+<p align="center">
+  <b>小程序控制</b><br>
+  色环拖到哪儿，灯就是什么颜色，下面一排是灯效和亮度。延迟基本感觉不到。
+</p>
+
+<!--
+还想加图就照这个格式接着写：
+
+<p align="center">
+  <img src="images/showcase-4.jpg" width="720" alt="替换成你的描述">
+</p>
+<p align="center"><b>小标题</b><br>一句话说明这张图。</p>
+-->
 
 ## 用小程序控制
 
@@ -33,7 +74,7 @@
 
 > 这一步不能省。本固件开了 light sleep，跑起来之后 USB 会从电脑上消失，看着像板子坏了，其实是睡着了。所以每次烧录前都要手动进一次下载模式。
 
-**第三步，打开烧录网页。** https://espressif.github.io/esp-launchpad/ ，切到 **DIY** 标签页。
+**第三步，打开烧录网页。** 进入 [ESP Launchpad](https://espressif.github.io/esp-launchpad/)，切到 **DIY** 标签页。
 
 **第四步，选文件。** 芯片选 `ESP32-C3`，Flash 地址填 `0x0`，文件选刚下载的那个 merged bin。
 
@@ -53,7 +94,6 @@
 </details>
 
 ## 接线
-
 
 | ESP32-C3 | WS2812B                  |
 | -------- | ------------------------ |
@@ -96,4 +136,4 @@ firmware/
 
 ## License
 
-MIT
+[MIT](LICENSE)
