@@ -25,8 +25,8 @@ ESP32-C3 + 一颗 WS2812B + 锂电池，用微信小程序调颜色、亮度和�
 <table>
 
 <tr>
-    <td width="50%"><img src="images/showcase-1.jpg" alt="原厂荧光棒"></td>
-    <td width="50%"><img src="images/showcase-2.jpg" alt="拆开后的内部"></td>
+    <td width="50%"><img src="images/1.jpg" alt="原厂荧光棒"></td>
+    <td width="50%"><img src="images/2.jpg" alt="拆开后的内部"></td>
   </tr>
   <tr>
     <td><b>改造后外观</b><br>和原板几乎一致 多了开关孔和电池充电口</td>
@@ -35,7 +35,7 @@ ESP32-C3 + 一颗 WS2812B + 锂电池，用微信小程序调颜色、亮度和�
 </table>
 
 <p align="center">
-  <img src="images/showcase-3.jpg" width="720" alt="小程序控制实拍">
+  <img src="images/3.jpg" width="720" alt="小程序控制实拍">
 </p>
 
 <p align="center">
